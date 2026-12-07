@@ -39,7 +39,7 @@ export const SITE_MEDIA = {
   },
   hero: {
     videoSrc: "/images/greenmission.mp4" as string | null,
-    posterSrc: null as string | null,
+    posterSrc: "/images/hero-preview.jpg" as string | null,
     headlineLine1: "The Shape of",
     headlineLine2: "Recovered Value.",
     scrollHint: "Scroll down to play the video",

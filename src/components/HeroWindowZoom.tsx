@@ -3,7 +3,6 @@
 import {
   useCallback,
   useEffect,
-  useId,
   useLayoutEffect,
   useRef,
   useState,
@@ -12,8 +11,8 @@ import { ArrowDown, Volume2, VolumeX } from "lucide-react";
 import {
   BSF_REST_CENTER_X,
   BSF_REST_CENTER_Y,
-  BSF_SILHOUETTE_PATHS,
   BSF_SOLID_CORE_RADIUS,
+  BSF_UNIFIED_PATH,
   BSF_VIEWBOX_SIZE,
   BSF_ZOOM_CENTER_X,
   BSF_ZOOM_CENTER_Y,
@@ -26,16 +25,17 @@ function clamp01(value: number) {
   return Math.max(0, Math.min(1, value));
 }
 
+const CUTOUT_PATH_D = `M-20000 -20000 H20240 V20240 H-20000 Z ${BSF_UNIFIED_PATH}`;
+
 /**
- * Deep-teal hero with a clean, 100% transparent spread-wing Black Soldier Fly SVG
- * cutout acting as a window onto the background video—which stays paused until
- * the SVG completely finishes zooming out.
+ * Deep-teal hero with a clean, full-transparent spread-wing Black Soldier Fly
+ * SVG window cutout rendered via fillRule="evenodd" for reliable iPhone Safari
+ * compositing. The underlying video stays strictly paused until zoom completes.
  */
 export function HeroWindowZoom() {
-  const maskId = useId();
   const sectionRef = useRef<HTMLElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
-  const maskGroupRef = useRef<SVGGElement | null>(null);
+  const cutoutGroupRef = useRef<SVGGElement | null>(null);
   const heroCopyRef = useRef<HTMLDivElement | null>(null);
   const scrollPromptRef = useRef<HTMLButtonElement | null>(null);
 
@@ -49,8 +49,8 @@ export function HeroWindowZoom() {
 
   const applyTransform = useCallback(() => {
     const section = sectionRef.current;
-    const maskGroup = maskGroupRef.current;
-    if (!section || !maskGroup) return;
+    const cutoutGroup = cutoutGroupRef.current;
+    if (!section || !cutoutGroup) return;
 
     const rect = section.getBoundingClientRect();
     const vw = viewport.width;
@@ -61,7 +61,7 @@ export function HeroWindowZoom() {
     // First 58% of the sticky runway zooms the BSF SVG open; remaining 42% holds playback
     const zoomProgress = clamp01(rawProgress / 0.58);
 
-    const baseFlyPx = Math.min(vw * 0.76, vh * 0.48, 430);
+    const baseFlyPx = Math.min(vw * 0.78, vh * 0.46, 430);
     const baseScale = baseFlyPx / BSF_VIEWBOX_SIZE;
     const minSolidRadiusPx = baseScale * BSF_SOLID_CORE_RADIUS;
     const halfDiagonal = Math.hypot(vw * 0.5, vh * 0.5);
@@ -82,7 +82,7 @@ export function HeroWindowZoom() {
 
     const transformString = `translate(${centerX.toFixed(2)}, ${centerY.toFixed(2)}) scale(${currentScale.toFixed(4)}) translate(${-pivotX.toFixed(2)}, ${-pivotY.toFixed(2)})`;
 
-    maskGroup.setAttribute("transform", transformString);
+    cutoutGroup.setAttribute("transform", transformString);
 
     if (heroCopyRef.current) {
       const copyOpacity = clamp01(1 - zoomProgress / 0.22);
@@ -179,9 +179,10 @@ export function HeroWindowZoom() {
     >
       <div
         ref={stageRef}
+        style={{ isolation: "isolate" }}
         className="sticky top-0 h-dvh w-full overflow-hidden bg-[#10373F]"
       >
-        {/* Layer 1: Underlying video — strictly paused until SVG completely zooms out */}
+        {/* Layer 1: Underlying video + guaranteed static preview frame before zoom completes */}
         <div className="absolute inset-0 z-0">
           <HeroVideoStage
             isPlaying={isZoomComplete}
@@ -190,37 +191,21 @@ export function HeroWindowZoom() {
           />
         </div>
 
-        {/* Layer 2: Deep-teal overlay with pure, full-transparent Black Soldier Fly SVG cutout */}
+        {/* Layer 2: Deep-teal backdrop with pure evenodd Black Soldier Fly cutout window */}
         <svg
           aria-hidden="true"
           viewBox={`0 0 ${viewport.width} ${viewport.height}`}
+          style={{ transform: "translate3d(0, 0, 0)" }}
           className="pointer-events-none absolute inset-0 z-20 h-full w-full"
         >
-          <defs>
-            <mask id={maskId}>
-              <rect
-                x={0}
-                y={0}
-                width={viewport.width}
-                height={viewport.height}
-                fill="white"
-              />
-              <g ref={maskGroupRef}>
-                {BSF_SILHOUETTE_PATHS.map((d, index) => (
-                  <path key={index} d={d} fill="black" />
-                ))}
-              </g>
-            </mask>
-          </defs>
-
-          <rect
-            x={0}
-            y={0}
-            width={viewport.width}
-            height={viewport.height}
-            fill="#10373F"
-            mask={`url(#${maskId})`}
-          />
+          <g ref={cutoutGroupRef}>
+            <path
+              d={CUTOUT_PATH_D}
+              fill="#10373F"
+              fillRule="evenodd"
+              clipRule="evenodd"
+            />
+          </g>
         </svg>
 
         {/* Layer 3: Top-left logo + bottom hero display headline */}
