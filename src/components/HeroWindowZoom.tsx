@@ -36,6 +36,7 @@ export function HeroWindowZoom() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
   const cutoutGroupRef = useRef<SVGGElement | null>(null);
+  const headerRowRef = useRef<HTMLDivElement | null>(null);
   const heroCopyRef = useRef<HTMLDivElement | null>(null);
   const scrollPromptRef = useRef<HTMLButtonElement | null>(null);
 
@@ -83,6 +84,17 @@ export function HeroWindowZoom() {
     const transformString = `translate(${centerX.toFixed(2)}, ${centerY.toFixed(2)}) scale(${currentScale.toFixed(4)}) translate(${-pivotX.toFixed(2)}, ${-pivotY.toFixed(2)})`;
 
     cutoutGroup.setAttribute("transform", transformString);
+
+    if (headerRowRef.current) {
+      const headerOpacity = clamp01(1 - zoomProgress / 0.22);
+      const headerShift = -zoomProgress * 20;
+      headerRowRef.current.style.opacity = headerOpacity.toFixed(3);
+      headerRowRef.current.style.transform = `translate3d(0, ${headerShift.toFixed(1)}px, 0)`;
+      headerRowRef.current.style.pointerEvents =
+        headerOpacity > 0.1 ? "auto" : "none";
+      headerRowRef.current.style.visibility =
+        headerOpacity > 0.01 ? "visible" : "hidden";
+    }
 
     if (heroCopyRef.current) {
       const copyOpacity = clamp01(1 - zoomProgress / 0.22);
@@ -210,17 +222,20 @@ export function HeroWindowZoom() {
 
         {/* Layer 3: Top-left logo + bottom hero display headline */}
         <div className="pointer-events-none absolute inset-0 z-30 flex flex-col justify-between px-5 py-5 sm:px-10 sm:py-8 lg:px-14">
-          <div className="flex items-center justify-between gap-4">
+          <div
+            ref={headerRowRef}
+            className="pointer-events-auto flex items-center justify-between gap-4"
+          >
             <a
               href="#hero"
-              className="pointer-events-auto inline-flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A600]"
+              className="inline-flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A600]"
             >
               <BrandLogo variant="light" />
             </a>
 
             <nav
               aria-label="Primary navigation"
-              className="pointer-events-auto hidden items-center gap-7 text-sm font-medium text-white/85 md:flex"
+              className="hidden items-center gap-7 text-sm font-medium text-white/85 md:flex"
             >
               <a
                 href="#manifesto"

@@ -21,13 +21,26 @@ export function FloatingNav() {
 
   useEffect(() => {
     const onScroll = () => {
-      const threshold = window.innerHeight * 2.35;
-      setVisible(window.scrollY > threshold);
+      const heroEl = document.getElementById("hero");
+      if (!heroEl) {
+        setVisible(false);
+        return;
+      }
+      // Show floating navbar only after scrolling completely past the hero + video runway
+      const shouldShow = heroEl.getBoundingClientRect().bottom <= 64;
+      setVisible(shouldShow);
+      if (!shouldShow) {
+        setMobileOpen(false);
+      }
     };
 
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   return (
