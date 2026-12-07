@@ -1,26 +1,34 @@
 @import "tailwindcss";
 
 :root {
+  --bsf-teal: #10373f;
+  --bsf-teal-deep: #0b282f;
+  --bsf-amber: #f5a600;
+  --bsf-ink: #1d2529;
+  --bsf-muted: #56636b;
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #1d2529;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  overflow-x: clip;
+  background-color: #10373f;
 }
 
 body {
+  overflow-x: clip;
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+::selection {
+  background-color: #f5a600;
+  color: #10373f;
 }
