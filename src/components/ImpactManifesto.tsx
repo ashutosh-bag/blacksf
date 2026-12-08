@@ -113,18 +113,18 @@ export function ImpactManifesto() {
             fill
             unoptimized
             sizes="100vw"
-            className="object-cover object-center opacity-45"
+            className="object-cover object-center opacity-80"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0B252B]/85 via-[#0B252B]/65 to-[#0B252B]/90" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0B252B]/65 via-[#0B252B]/35 to-[#0B252B]/70" />
         </div>
       )}
 
       <div className="relative z-10 mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
         <div className="mx-auto max-w-4xl text-center">
-          <p className="text-xs font-bold tracking-[0.22em] text-[#F5A600] uppercase">
+          <p className="text-xs font-bold tracking-[0.22em] text-[#F5A600] uppercase drop-shadow-[0_1px_8px_rgba(0,0,0,0.75)]">
             Recovering Value Today
           </p>
-          <h2 className="mt-5 text-3xl font-bold leading-[1.12] tracking-[-0.03em] text-white drop-shadow-[0_2px_16px_rgba(0,0,0,0.45)] sm:text-5xl lg:text-[3.6rem]">
+          <h2 className="mt-5 text-3xl font-bold leading-[1.12] tracking-[-0.03em] text-white drop-shadow-[0_3px_18px_rgba(0,0,0,0.75)] sm:text-5xl lg:text-[3.6rem]">
             Every tonne recovered creates{" "}
             <span className="text-[#F5A600]">new possibilities.</span>
             <br className="hidden sm:inline" /> Every possibility{" "}
@@ -132,7 +132,7 @@ export function ImpactManifesto() {
               restores a living system.
             </span>
           </h2>
-          <p className="mx-auto mt-6 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">
+          <p className="mx-auto mt-6 max-w-2xl text-sm leading-relaxed text-white/95 drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)] sm:text-base">
             Landfills lock organic nutrients away while releasing potent
             greenhouse gases. By harnessing Black Soldier Fly biology at
             industrial scale, we keep carbon cycling inside food and soil.
