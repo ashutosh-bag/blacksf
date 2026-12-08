@@ -166,18 +166,45 @@ export function BioconversionCycle() {
           </div>
 
           <div className="flex flex-col overflow-hidden rounded-sm border border-[#10373F]/10 bg-white shadow-[0_20px_50px_rgba(16,55,63,0.08)] lg:col-span-7">
-            <div className="relative h-64 w-full overflow-hidden sm:h-80">
-              {activeStage.imageSrc ? (
-                <Image
-                  src={activeStage.imageSrc}
-                  alt={activeStage.imageAlt}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 700px"
-                  className="object-cover"
-                />
-              ) : (
-                <StageSchematicArtwork step={activeStage.step} />
-              )}
+            <div className="relative h-64 w-full overflow-hidden bg-[#10373F] sm:h-88">
+              {stages.map((stage, idx) => {
+                const isActive = idx === activeIndex;
+                return (
+                  <div
+                    key={stage.step}
+                    aria-hidden={!isActive}
+                    className={`absolute inset-0 transition-opacity duration-500 ${
+                      isActive
+                        ? "z-10 opacity-100"
+                        : "pointer-events-none z-0 opacity-0"
+                    }`}
+                  >
+                    {stage.imageSrc ? (
+                      <>
+                        <Image
+                          src={stage.imageSrc}
+                          alt={stage.imageAlt}
+                          fill
+                          unoptimized
+                          sizes="(max-width: 1024px) 100vw, 720px"
+                          className={`object-cover ${
+                            stage.imagePosition ?? "object-center"
+                          }`}
+                        />
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/45 to-transparent"
+                        />
+                        <span className="absolute left-4 top-4 rounded-full bg-[#10373F]/85 px-3 py-1 font-mono text-xs font-bold text-[#F5A600] backdrop-blur-sm ring-1 ring-white/15">
+                          Stage {stage.step}
+                        </span>
+                      </>
+                    ) : (
+                      <StageSchematicArtwork step={stage.step} />
+                    )}
+                  </div>
+                );
+              })}
             </div>
 
             <div className="flex flex-1 flex-col justify-between p-7 sm:p-9">

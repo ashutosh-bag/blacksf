@@ -26,6 +26,7 @@ export interface ProcessStageItem {
    */
   imageSrc: string | null;
   imageAlt: string;
+  imagePosition?: string;
 }
 
 export const SITE_MEDIA = {
@@ -99,8 +100,9 @@ export const SITE_MEDIA = {
         "Vegetable peels, fruit scraps, hotel leftovers, and agro-residues are collected before landfill decomposition can generate methane—28x more potent than CO₂—and shredded into uniform substrate.",
       statLabel: "Methane Prevented",
       statValue: "28x Potency Cut",
-      imageSrc: null,
-      imageAlt: "Organic waste intake and shredding preparation",
+      imageSrc: "/images/1.jpg",
+      imageAlt: "Fresh organic fruit, vegetable, and kitchen food scraps collected for BSF substrate",
+      imagePosition: "object-center",
     },
     {
       step: "02",
@@ -110,8 +112,9 @@ export const SITE_MEDIA = {
         "Black Soldier Fly larvae feed voraciously inside IoT-monitored units (~27.1°C) with no chemicals and no burning, storing dense natural protein and lipids over ~14 days.",
       statLabel: "Cycle Time",
       statValue: "~14 Days",
-      imageSrc: null,
-      imageAlt: "IoT climate-controlled Black Soldier Fly bioconversion racks",
+      imageSrc: "/images/2.webp",
+      imageAlt: "A4Conserv containerized Black Soldier Fly larvae and frass production unit",
+      imagePosition: "object-center",
     },
     {
       step: "03",
@@ -121,8 +124,9 @@ export const SITE_MEDIA = {
         "Mature larvae are harvested, gently dried, and cold-pressed—extracting golden BSF oil while the remaining high-protein cake and larval frass separate cleanly.",
       statLabel: "Turnkey Setup",
       statValue: "30–45 Days",
-      imageSrc: null,
-      imageAlt: "Automated larval harvest, drying, and pressing line",
+      imageSrc: "/images/3.png",
+      imageAlt: "Operator pressing dried Black Soldier Fly larvae into BSF oil and high-protein meal",
+      imagePosition: "object-[center_18%]",
     },
     {
       step: "04",
@@ -132,8 +136,9 @@ export const SITE_MEDIA = {
         "Each 10 TPD unit delivers high-protein fish & poultry meal, farmer-ready organic frass, and BSF oil while creating 10 local livelihoods led by women-led Self-Help Groups.",
       statLabel: "Local Jobs / Unit",
       statValue: "10 Livelihoods",
-      imageSrc: null,
-      imageAlt: "Finished circular bio-protein, BSF oil, and organic frass products",
+      imageSrc: "/images/4.jpg",
+      imageAlt: "Women-led Self-Help Group converting organic waste into soil frass, bio-protein meal, and BSF oil",
+      imagePosition: "object-[center_20%]",
     },
   ] satisfies ProcessStageItem[],
 } as const;
