@@ -53,8 +53,8 @@ export const SITE_MEDIA = {
         "High-protein Hermetia illucens larval meal powers fish and poultry feed—replacing costly fishmeal with locally bioconverted nutrition.",
       metric: "High-Protein Meal",
       theme: "amber",
-      imageSrc: null,
-      imageAlt: "Black Soldier Fly bio-protein processing",
+      imageSrc: "/images/bioprotien.jpg",
+      imageAlt: "Hands holding harvested Black Soldier Fly larvae for bio-protein meal",
     },
     {
       id: "daily-reset",
@@ -64,8 +64,8 @@ export const SITE_MEDIA = {
         "Collected, shredded, and fed to Black Soldier Fly larvae inside sensor-monitored IoT climate bays—zero chemicals, zero burning, zero landfill methane.",
       metric: "10 TPD Modular",
       theme: "teal",
-      imageSrc: null,
-      imageAlt: "Organic waste collection and IoT bioconversion facility",
+      imageSrc: "/images/bsffeeding.jpg",
+      imageAlt: "Black Soldier Fly larvae feeding on organic fruit and vegetable waste",
     },
     {
       id: "living-frass",
@@ -75,8 +75,8 @@ export const SITE_MEDIA = {
         "Stabilized larval castings deliver rich organic fertilizer to regional farmers, restoring soil vitality while cutting chemical fertilizer dependency.",
       metric: "Organic Soil Input",
       theme: "gold",
-      imageSrc: null,
-      imageAlt: "Nutrient-rich organic frass fertilizer",
+      imageSrc: "/images/frass.jpg",
+      imageAlt: "Hand holding nutrient-rich Black Soldier Fly organic frass fertilizer",
     },
     {
       id: "bio-lipids",
@@ -86,8 +86,8 @@ export const SITE_MEDIA = {
         "Harvested, dried, and mechanically pressed to extract nutrient-rich BSF oil serving high-value feed, pet nutrition, and cosmetic applications.",
       metric: "Zero Secondary Waste",
       theme: "slate",
-      imageSrc: null,
-      imageAlt: "Cold-pressed Black Soldier Fly oil",
+      imageSrc: "/images/bsfoil.webp",
+      imageAlt: "Dried Black Soldier Fly larvae alongside cold-pressed golden BSF oil",
     },
   ] satisfies PillarMediaItem[],
   stages: [

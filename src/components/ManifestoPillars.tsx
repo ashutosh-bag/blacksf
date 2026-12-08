@@ -7,7 +7,14 @@ import { SITE_MEDIA, type PillarMediaItem } from "@/config/media";
 
 const THEME_STYLES: Record<
   PillarMediaItem["theme"],
-  { card: string; badge: string; text: string; sub: string; artStroke: string }
+  {
+    card: string;
+    badge: string;
+    text: string;
+    sub: string;
+    artStroke: string;
+    topBlend: string;
+  }
 > = {
   amber: {
     card: "bg-gradient-to-b from-[#F7AA00] via-[#F09E00] to-[#DF8900]",
@@ -15,6 +22,7 @@ const THEME_STYLES: Record<
     text: "text-white",
     sub: "text-white/90",
     artStroke: "rgba(16, 55, 63, 0.42)",
+    topBlend: "from-[#DF8900] via-[#DF8900]/45 to-transparent",
   },
   teal: {
     card: "bg-gradient-to-b from-[#10373F] via-[#0E3138] to-[#082228]",
@@ -22,6 +30,7 @@ const THEME_STYLES: Record<
     text: "text-white",
     sub: "text-white/80",
     artStroke: "rgba(245, 166, 0, 0.42)",
+    topBlend: "from-[#082228] via-[#082228]/50 to-transparent",
   },
   gold: {
     card: "bg-gradient-to-b from-[#EAA000] via-[#DE9200] to-[#C67B00]",
@@ -29,6 +38,7 @@ const THEME_STYLES: Record<
     text: "text-white",
     sub: "text-white/90",
     artStroke: "rgba(16, 55, 63, 0.38)",
+    topBlend: "from-[#C67B00] via-[#C67B00]/45 to-transparent",
   },
   slate: {
     card: "bg-gradient-to-b from-[#1E272B] via-[#171F23] to-[#101619]",
@@ -36,6 +46,7 @@ const THEME_STYLES: Record<
     text: "text-white",
     sub: "text-white/80",
     artStroke: "rgba(245, 166, 0, 0.35)",
+    topBlend: "from-[#101619] via-[#101619]/50 to-transparent",
   },
 };
 
@@ -160,8 +171,8 @@ function PillarCard({
           : "translate-y-8 opacity-0 blur-[3px]"
       }`}
     >
-      <div className="relative z-10 flex min-h-[400px] flex-col justify-between sm:min-h-[440px]">
-        <div className="p-7 sm:p-8">
+      <div className="relative z-10 flex min-h-[420px] flex-col justify-between sm:min-h-[460px]">
+        <div className={`p-7 sm:p-8 ${theme.card}`}>
           <div className="flex items-center justify-between gap-3">
             <h3
               className={`text-3xl font-bold tracking-[-0.02em] sm:text-[2.1rem] ${theme.text}`}
@@ -186,19 +197,24 @@ function PillarCard({
         </div>
 
         {/* Bottom visual frame matching renvion.com's integrated card imagery */}
-        <div className="relative h-48 w-full overflow-hidden sm:h-52">
+        <div className="relative h-56 w-full overflow-hidden sm:h-60">
           {item.imageSrc ? (
             <>
               <Image
                 src={item.imageSrc}
                 alt={item.imageAlt}
                 fill
-                sizes="(max-width: 1024px) 100vw, 360px"
-                className="object-cover transition-transform duration-700 group-hover:scale-105"
+                unoptimized
+                sizes="(max-width: 1024px) 100vw, 420px"
+                className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
               />
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-b from-black/15 via-transparent to-black/35"
+                className={`pointer-events-none absolute inset-x-0 top-0 h-12 bg-gradient-to-b ${theme.topBlend}`}
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-black/25 to-transparent"
               />
             </>
           ) : (
