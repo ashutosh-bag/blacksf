@@ -280,36 +280,38 @@ export function HeroWindowZoom() {
           </div>
         </div>
 
-        {/* Layer 4: Centered circular mute/unmute toggle + explore cue once video opens */}
+        {/* Layer 4: Audio toggle + explore cue once video opens (below 16:9 frame in portrait) */}
         <div
-          className={`pointer-events-none absolute inset-0 z-30 flex flex-col items-center justify-center gap-3 transition-opacity duration-500 ${
+          className={`pointer-events-none absolute inset-0 z-30 flex flex-col items-center justify-end gap-3 pb-[calc(1.75rem+env(safe-area-inset-bottom))] transition-opacity duration-500 landscape:justify-center landscape:pb-0 ${
             isZoomComplete ? "opacity-100" : "opacity-0"
           }`}
         >
-          <button
-            type="button"
-            onClick={() => setIsMuted((prev) => !prev)}
-            aria-label={isMuted ? "Unmute video audio" : "Mute video audio"}
-            className={`flex h-13 w-13 items-center justify-center rounded-full bg-black/45 text-white backdrop-blur-md ring-1 ring-white/35 transition-all hover:scale-105 hover:bg-black/65 ${
-              isZoomComplete ? "pointer-events-auto" : "pointer-events-none"
-            }`}
-          >
-            {isMuted ? (
-              <VolumeX className="h-5 w-5" />
-            ) : (
-              <Volume2 className="h-5 w-5 text-[#F5A600]" />
-            )}
-          </button>
+          <div className="flex flex-col items-center gap-2.5 landscape:gap-3">
+            <button
+              type="button"
+              onClick={() => setIsMuted((prev) => !prev)}
+              aria-label={isMuted ? "Unmute video audio" : "Mute video audio"}
+              className={`flex h-12 w-12 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-md ring-1 ring-white/35 transition-all hover:scale-105 hover:bg-black/70 landscape:h-13 landscape:w-13 ${
+                isZoomComplete ? "pointer-events-auto" : "pointer-events-none"
+              } ${!isMuted ? "opacity-65 hover:opacity-100" : "opacity-100"}`}
+            >
+              {isMuted ? (
+                <VolumeX className="h-5 w-5" />
+              ) : (
+                <Volume2 className="h-5 w-5 text-[#F5A600]" />
+              )}
+            </button>
 
-          {isMuted && (
-            <span className="rounded-full bg-black/45 px-3 py-1 text-[11px] font-medium tracking-wide text-white/90 backdrop-blur-sm">
-              Tap to unmute audio
-            </span>
-          )}
+            {isMuted && (
+              <span className="rounded-full bg-black/50 px-3 py-1 text-[11px] font-medium tracking-wide text-white/95 backdrop-blur-sm">
+                Tap to unmute audio
+              </span>
+            )}
+          </div>
 
           <a
             href="#manifesto"
-            className={`absolute bottom-7 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full bg-[#10373F]/85 px-4 py-1.5 text-xs font-medium tracking-wide text-white/95 backdrop-blur-md ring-1 ring-white/15 transition-colors hover:bg-[#10373F] ${
+            className={`mt-1 flex items-center gap-2 rounded-full bg-[#10373F]/90 px-4 py-1.5 text-xs font-medium tracking-wide text-white/95 backdrop-blur-md ring-1 ring-white/20 transition-colors hover:bg-[#10373F] landscape:absolute landscape:bottom-7 landscape:left-1/2 landscape:mt-0 landscape:-translate-x-1/2 ${
               isZoomComplete ? "pointer-events-auto" : "pointer-events-none"
             }`}
           >

@@ -11,10 +11,12 @@ interface HeroVideoStageProps {
 
 /**
  * Renders the background video behind the Black Soldier Fly SVG window.
- * Uses an always-painted static preview frame (`hero-preview.jpg`) so iOS Safari
- * immediately reveals crisp imagery through the SVG cutout at initial load—even
- * before WebKit decodes video frames—while strictly keeping the video paused
- * until `isPlaying` flips true after full SVG zoom-out.
+ *
+ * - While paused / zooming (`!isPlaying`), displays `hero-preview.jpg` at `object-cover`
+ *   so the Black Soldier Fly silhouette stays filled edge-to-edge on all devices.
+ * - Once the SVG finishes zooming out (`isPlaying`), switches seamlessly to `object-contain`
+ *   over an ambient blurred backdrop (unless a dedicated `mobileVideoSrc` is active),
+ *   ensuring zero horizontal text/chart cropping on portrait phones, tablets, and ultrawides.
  */
 export function HeroVideoStage({
   isPlaying,
@@ -24,13 +26,34 @@ export function HeroVideoStage({
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const startedFromZeroRef = useRef(false);
   const [hasActiveVideoFrame, setHasActiveVideoFrame] = useState(false);
+  const [isPortrait, setIsPortrait] = useState(false);
 
-  const customVideoSrc = SITE_MEDIA.hero.videoSrc;
-  const posterSrc = SITE_MEDIA.hero.posterSrc;
+  const desktopVideoSrc = SITE_MEDIA.hero.videoSrc;
+  const mobileVideoSrc = SITE_MEDIA.hero.mobileVideoSrc;
+  const desktopPosterSrc = SITE_MEDIA.hero.posterSrc;
+  const mobilePosterSrc = SITE_MEDIA.hero.mobilePosterSrc;
+
+  useEffect(() => {
+    const mql = window.matchMedia("(orientation: portrait)");
+    const syncOrientation = () => setIsPortrait(mql.matches);
+    const rafId = window.requestAnimationFrame(syncOrientation);
+    mql.addEventListener("change", syncOrientation);
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      mql.removeEventListener("change", syncOrientation);
+    };
+  }, []);
+
+  const usingDedicatedMobileVideo = Boolean(isPortrait && mobileVideoSrc);
+  const activeVideoSrc = usingDedicatedMobileVideo
+    ? mobileVideoSrc
+    : desktopVideoSrc;
+  const activePosterSrc =
+    isPortrait && mobilePosterSrc ? mobilePosterSrc : desktopPosterSrc;
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!video || !customVideoSrc) return;
+    if (!video || !activeVideoSrc) return;
 
     video.muted = isMuted;
 
@@ -53,13 +76,13 @@ export function HeroVideoStage({
     } else {
       video.pause();
     }
-  }, [isPlaying, isMuted, customVideoSrc]);
+  }, [isPlaying, isMuted, activeVideoSrc]);
 
   useEffect(() => {
     const video = videoRef.current;
     startedFromZeroRef.current = false;
 
-    if (video && customVideoSrc) {
+    if (video && activeVideoSrc) {
       video.pause();
       try {
         video.currentTime = 0;
@@ -67,38 +90,51 @@ export function HeroVideoStage({
         // Ignore seek errors before metadata
       }
     }
-  }, [resetSignal, customVideoSrc]);
+  }, [resetSignal, activeVideoSrc]);
 
-  if (!customVideoSrc) {
+  if (!activeVideoSrc) {
     return (
       <div className="h-full w-full bg-gradient-to-br from-[#D7D9D8] via-[#E8E9E7] to-[#C8CBC9]" />
     );
   }
 
   return (
-    <div className="relative h-full w-full bg-[#1C1B18]">
-      {/* Real HTML5 video kept strictly paused until SVG completely zooms out */}
+    <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-[#10373F]">
+      {/* Ambient blurred backdrop so letterboxed areas on portrait/ultrawide screens blend smoothly */}
+      {activePosterSrc && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={activePosterSrc}
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-55 blur-2xl brightness-50"
+        />
+      )}
+
+      {/* Active responsive video: full-frame object-contain by default so no text/charts clip on mobile */}
       <video
         ref={videoRef}
-        src={customVideoSrc}
-        poster={posterSrc ?? undefined}
+        src={activeVideoSrc}
+        poster={activePosterSrc ?? undefined}
         playsInline
         loop
         muted={isMuted}
         preload="auto"
         onPlaying={() => setHasActiveVideoFrame(true)}
         onPause={() => setHasActiveVideoFrame(false)}
-        className="h-full w-full object-cover"
+        className={`relative z-10 h-full w-full ${
+          usingDedicatedMobileVideo ? "object-cover" : "object-contain"
+        }`}
       />
 
-      {/* Guaranteed iPhone/iOS first-paint preview frame while video stays paused */}
-      {posterSrc && (
+      {/* Full-bleed paused preview inside the closed/zooming BSF SVG window before playback starts */}
+      {activePosterSrc && (
         // eslint-disable-next-line @next/next/no-img-element
         <img
-          src={posterSrc}
+          src={activePosterSrc}
           alt=""
           aria-hidden="true"
-          className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${
+          className={`pointer-events-none absolute inset-0 z-20 h-full w-full object-cover transition-opacity duration-300 ${
             isPlaying && hasActiveVideoFrame ? "opacity-0" : "opacity-100"
           }`}
         />
