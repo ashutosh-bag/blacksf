@@ -45,6 +45,10 @@ export const SITE_MEDIA = {
     headlineLine2: "Recovered Value.",
     scrollHint: "Scroll down to play the video",
   },
+  impact: {
+    backgroundSrc: "/images/Guardian Fly_ From Waste to Wealth.png" as string | null,
+    backgroundAlt: "Guardian Black Soldier Fly turning organic waste into wealth and protecting lives",
+  },
   pillars: [
     {
       id: "bio-protein",

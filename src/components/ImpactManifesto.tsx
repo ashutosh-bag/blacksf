@@ -1,6 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { SITE_MEDIA } from "@/config/media";
 
 interface ImpactMetric {
   target: number;
@@ -75,11 +77,13 @@ function AnimatedCounter({
 }
 
 /**
- * Replicates renvion.com's "Recovering Value Today..." manifesto & measurable environmental impact grid.
+ * Replicates renvion.com's "Recovering Value Today..." manifesto & measurable environmental
+ * impact grid, layered cleanly over the Guardian Black Soldier Fly background artwork.
  */
 export function ImpactManifesto() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const [visible, setVisible] = useState(false);
+  const bgSrc = SITE_MEDIA.impact.backgroundSrc;
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -88,7 +92,7 @@ export function ImpactManifesto() {
       ([entry]) => {
         if (entry.isIntersecting) setVisible(true);
       },
-      { threshold: 0.2 }
+      { threshold: 0.16 }
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -98,22 +102,37 @@ export function ImpactManifesto() {
     <section
       ref={sectionRef}
       id="impact"
-      className="relative bg-white py-24 sm:py-32 lg:py-36"
+      className="relative overflow-hidden bg-[#0B252B] py-24 text-white sm:py-32 lg:py-36"
     >
-      <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
+      {/* Background visual: Guardian Fly_ From Waste to Wealth */}
+      {bgSrc && (
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
+          <Image
+            src={encodeURI(bgSrc)}
+            alt={SITE_MEDIA.impact.backgroundAlt}
+            fill
+            unoptimized
+            sizes="100vw"
+            className="object-cover object-center opacity-45"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0B252B]/85 via-[#0B252B]/65 to-[#0B252B]/90" />
+        </div>
+      )}
+
+      <div className="relative z-10 mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
         <div className="mx-auto max-w-4xl text-center">
           <p className="text-xs font-bold tracking-[0.22em] text-[#F5A600] uppercase">
             Recovering Value Today
           </p>
-          <h2 className="mt-5 text-3xl font-bold leading-[1.12] tracking-[-0.03em] text-[#1D2529] sm:text-5xl lg:text-[3.6rem]">
+          <h2 className="mt-5 text-3xl font-bold leading-[1.12] tracking-[-0.03em] text-white drop-shadow-[0_2px_16px_rgba(0,0,0,0.45)] sm:text-5xl lg:text-[3.6rem]">
             Every tonne recovered creates{" "}
             <span className="text-[#F5A600]">new possibilities.</span>
             <br className="hidden sm:inline" /> Every possibility{" "}
-            <span className="underline decoration-[#F5A600]/60 decoration-2 underline-offset-8">
+            <span className="underline decoration-[#F5A600]/80 decoration-2 underline-offset-8">
               restores a living system.
             </span>
           </h2>
-          <p className="mx-auto mt-6 max-w-2xl text-sm leading-relaxed text-[#56636B] sm:text-base">
+          <p className="mx-auto mt-6 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">
             Landfills lock organic nutrients away while releasing potent
             greenhouse gases. By harnessing Black Soldier Fly biology at
             industrial scale, we keep carbon cycling inside food and soil.
@@ -124,19 +143,19 @@ export function ImpactManifesto() {
           {IMPACT_METRICS.map((metric) => (
             <div
               key={metric.label}
-              className="group border-t-2 border-[#10373F]/15 pt-6 transition-colors hover:border-[#F5A600]"
+              className="group rounded-sm border border-white/10 border-t-2 border-t-[#F5A600]/75 bg-[#081C21]/65 p-6 backdrop-blur-md transition-all hover:border-t-[#F5A600] hover:bg-[#081C21]/80"
             >
-              <div className="text-4xl font-bold tracking-[-0.03em] text-[#10373F] sm:text-5xl">
+              <div className="text-4xl font-bold tracking-[-0.03em] text-[#F5A600] sm:text-5xl">
                 <AnimatedCounter
                   target={metric.target}
                   suffix={metric.suffix}
                   active={visible}
                 />
               </div>
-              <h3 className="mt-3 text-base font-bold text-[#1D2529]">
+              <h3 className="mt-3 text-base font-bold text-white">
                 {metric.label}
               </h3>
-              <p className="mt-2 text-xs leading-relaxed text-[#56636B] sm:text-sm">
+              <p className="mt-2 text-xs leading-relaxed text-white/75 sm:text-sm">
                 {metric.detail}
               </p>
             </div>
